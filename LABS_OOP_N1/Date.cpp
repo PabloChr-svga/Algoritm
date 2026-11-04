@@ -22,3 +22,53 @@ Date::Date(int d, int m, int y) {
         day = 1; month = m; year = 2000;
     }
 }
+
+void Date::setDate(int d, int m, int y) {
+    if (isValidDate(d, m, y)) {
+        day = d; month = m; year = y;
+    }
+    else {
+        std::cout << "Ошибка: Попытка записать некорректную дату. Поля не изменены!\n";
+    }
+}
+
+void Date::print() const {
+    if (day < 10) std::cout << "0";
+    std::cout << day << ".";
+    if (month < 10) std::cout << "0";
+    std::cout << month << "." << year << "\n";
+}
+
+void Date::read() {
+    int d, m, y;
+    do {
+        std::cout << "Введите день, месяц и год через пробел: ";
+        std::cin >> d >> m >> y;
+        if (!isValidDate(d, m, y)) {
+            std::cout << "Ошибка: Такой даты не существует в календаре. Повторите ввод.\n";
+        }
+    } while (!isValidDate(d, m, y));
+    day = d; month = m; year = y;
+}
+
+std::string Date::getSeason() const {
+    if (month == 12 || month == 1 || month == 2) return "Зима";
+    if (month >= 3 && month <= 5) return "Весна";
+    if (month >= 6 && month <= 8) return "Лето";
+    return "Осень";
+}
+
+bool Date::isLeapYear() const {
+    return ((year % 4 == 0 && year % 100 != 0) || (year % 400 == 0));
+}
+
+bool Date::isHoliday() const {
+    if (month == 1 && (day >= 1 && day <= 8)) return true;
+    if (month == 2 && day == 23) return true;
+    if (month == 3 && day == 8) return true;
+    if (month == 5 && (day == 1 || day == 9)) return true;
+    if (month == 6 && day == 12) return true;
+    if (month == 11 && day == 4) return true;
+    return false;
+}
+
