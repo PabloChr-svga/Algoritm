@@ -12,38 +12,32 @@ private:
     int daysInMonth(int m, int y) const;
 
 public:
-   
     Date(int d = 1, int m = 1, int y = 2000);
 
-    
     int getDay() const { return day; }
     int getMonth() const { return month; }
-    int getYear() const { return year; }
-};
+    int getYear() const { return year; } 
 
+    void setDate(int d, int m, int y);
 
-void setDate(int d, int m, int y);
+    void print() const;
+    void read();
 
-void print() const;
-void read();
+    std::string getSeason() const;
 
-std::string getSeason() const;
+    bool isLeapYear() const;
 
-bool isLeapYear() const;
+    bool isHoliday() const;
 
-bool isHoliday() const;
+    int daysFromStartOfYear() const;
 
-int daysFromStartOfYear() const;
+    int daysUntilNewYear() const;
 
-int daysUntilNewYear() const;
+    bool operator==(const Date& other) const;
 
-bool operator==(const Date& other) const;
+    int operator-(const Date& other) const;
 
-int operator-(const Date& other) const;
+    std::string compareWithCurrent(int curD, int curM, int curY) const;
 
-std::string compareWithCurrent(int curD, int curM, int curY) const;
-
-bool isWithinRange(const Date& start, const Date& end) const;
-};
-
-
+    bool isWithinRange(const Date& start, const Date& end) const;
+}; 
