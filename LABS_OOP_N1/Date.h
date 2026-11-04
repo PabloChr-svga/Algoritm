@@ -33,3 +33,17 @@ bool isLeapYear() const;
 
 bool isHoliday() const;
 
+int daysFromStartOfYear() const;
+
+int daysUntilNewYear() const;
+
+bool operator==(const Date& other) const;
+
+int operator-(const Date& other) const;
+
+std::string compareWithCurrent(int curD, int curM, int curY) const;
+
+bool isWithinRange(const Date& start, const Date& end) const;
+};
+
+
