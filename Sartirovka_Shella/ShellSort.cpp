@@ -147,15 +147,57 @@ double getAverageSortTime(const vector<int>& sourceData, const vector<int>& gaps
         }
     }
 
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    return sumTimeMs / RUNS;
-}
+
+    void createTestFile(const string& fileName, int count, int low, int high) {
+        ofstream outFile(fileName);
+        if (!outFile.is_open()) {
+            cerr << "Не удалось создать файл: " << fileName << endl;
+            return;
+        }
+
+        random_device rd;
+        mt19937 gen(rd());
+        uniform_int_distribution<int> dist(low, high);
+
+        for (int i = 0; i < count; ++i) {
+            outFile << dist(gen) << (i + 1 < count ? " " : "");
+        }
+        outFile.close();
+    }
+
+    vector<int> readTestFile(const string& fileName, int count) {
+        vector<int> result(count);
+        ifstream inFile(fileName);
+        if (!inFile.is_open()) {
+            cerr << "Ошибка открытия файла: " << fileName << endl;
+            return result;
+        }
+
+        for (int i = 0; i < count; ++i) {
+            inFile >> result[i];
+        }
+        inFile.close();
+        return result;
+    }
+
+    double getAverageSortTime(const vector<int>& sourceData, const vector<int>& gaps) {
+        const int RUNS = 3;
+        double sumTimeMs = 0.0;
+
+        for (int r = 0; r < RUNS; ++r) {
+            vector<int> copyData = sourceData;
+
+            auto tStart = chrono::high_resolution_clock::now();
+            runShellSort(copyData, gaps);
+            auto tEnd = chrono::high_resolution_clock::now();
+
+            if (!checkOrder(copyData)) {
+                cout << "[ОШИБКА] Массив отсортирован неверно!" << endl;
+            }
+
+            chrono::duration<double, milli> elapsed = tEnd - tStart;
+            sumTimeMs += elapsed.count();
+        }
+
+        return sumTimeMs / RUNS;
+    }
