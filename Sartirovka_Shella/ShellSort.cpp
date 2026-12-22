@@ -126,6 +126,36 @@ double getAverageSortTime(const vector<int>& sourceData, const vector<int>& gaps
         chrono::duration<double, milli> elapsed = tEnd - tStart;
         sumTimeMs += elapsed.count();
     }
+    
+    void runShellSort(vector<int>&data, const vector<int>&gaps) {
+        int n = static_cast<int>(data.size());
 
+        for (size_t idx = 0; idx < gaps.size(); ++idx) {
+            int s = gaps[idx];
+
+            for (int b = 0; b < s; ++b) {
+                for (int j = b + s; j < n; j += s) {
+                    int x = data[j];
+                    int k = j - s;
+                    while (k >= 0 && data[k] > x) {
+                        data[k + s] = data[k];
+                        k -= s;
+                    }
+                    data[k + s] = x;
+                }
+            }
+        }
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     return sumTimeMs / RUNS;
 }
