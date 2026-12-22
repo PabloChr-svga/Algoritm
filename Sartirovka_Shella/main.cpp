@@ -53,6 +53,54 @@ int main() {
         report << string(85, '-') << "\n";
     }
 
+    for (int i = 0; i < 3; ++i) {
+        int currentSize = SIZES[i];
+
+        vector<int> gapsShell = getShellGaps(currentSize);
+        vector<int> gapsKnuth = getKnuthGaps(currentSize);
+        vector<int> gapsSedgewick = getSedgewickGaps(currentSize);
+
+        for (int j = 0; j < 3; ++j) {
+            int bound = BOUNDS[j];
+            string fileName = "data_" + to_string(currentSize) + "_" + to_string(bound) + ".txt";
+
+            vector<int> arr = readTestFile(fileName, currentSize);
+            if (arr.empty()) continue;
+
+            double timeShell = getAverageSortTime(arr, gapsShell);
+            double timeKnuth = getAverageSortTime(arr, gapsKnuth);
+            double timeSedgewick = getAverageSortTime(arr, gapsSedgewick);
+
+            string rangeStr = "[" + to_string(-bound) + "; " + to_string(bound) + "]";
+
+            cout << left << setw(15) << currentSize
+                << setw(22) << rangeStr
+                << fixed << setprecision(3)
+                << setw(16) << timeShell
+                << setw(16) << timeKnuth
+                << setw(16) << timeSedgewick << endl;
+
+            if (report.is_open()) {
+                report << left << setw(15) << currentSize
+                    << setw(22) << rangeStr
+                    << fixed << setprecision(3)
+                    << setw(16) << timeShell
+                    << setw(16) << timeKnuth
+                    << setw(16) << timeSedgewick << "\n";
+            }
+        }
+    }
+
+    cout << string(85, '-') << endl;
+    if (report.is_open()) {
+        report << string(85, '-') << "\n";
+        report.close();
+        cout << " результаты сохранены в файл report.txt\n";
+    }
+
+    return 0;
+}
+
     
     
     
